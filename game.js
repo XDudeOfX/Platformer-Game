@@ -1,5 +1,7 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+
+// CANVAS MÉRET
 canvas.width = 840;
 canvas.height = 800;
 
@@ -22,7 +24,28 @@ document.addEventListener("keydown", e=>keys[e.key]=true);
 document.addEventListener("keyup", e=>keys[e.key]=false);
 
 // ---------------------------
-// LEVELS (2=felfele,6=lefele,7=bal,8=jobb)
+// MOBILE CONTROLS
+const leftBtn = document.getElementById("left");
+const rightBtn = document.getElementById("right");
+const jumpBtn = document.getElementById("jump");
+
+if(leftBtn){
+    leftBtn.addEventListener("touchstart", ()=> keys["ArrowLeft"]=true);
+    leftBtn.addEventListener("touchend", ()=> keys["ArrowLeft"]=false);
+}
+
+if(rightBtn){
+    rightBtn.addEventListener("touchstart", ()=> keys["ArrowRight"]=true);
+    rightBtn.addEventListener("touchend", ()=> keys["ArrowRight"]=false);
+}
+
+if(jumpBtn){
+    jumpBtn.addEventListener("touchstart", ()=> keys["ArrowUp"]=true);
+    jumpBtn.addEventListener("touchend", ()=> keys["ArrowUp"]=false);
+}
+
+// ---------------------------
+// LEVELS
 let levels = [
     // LEVEL 1
     [
@@ -42,9 +65,8 @@ let levels = [
         [1,3,0,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
     ],
-
-// LEVEL 2
-[
+    // LEVEL 2
+    [
         [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
         [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,5,1],
         [0,0,0,0,1,8,0,0,0,0,0,0,1,8,0,0,0,1,0,0,1],
@@ -60,7 +82,7 @@ let levels = [
         [1,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,1],
         [1,1,2,2,2,2,2,2,2,1,1,4,1,1,2,0,0,0,0,0,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-]
+    ]
 ];
 
 // ---------------------------
@@ -242,32 +264,23 @@ function draw(){
 // LEVEL CONTROL
 function resetLevel(){
     let lvl = levels[currentLevel];
-
     for(let y=0; y<lvl.length; y++){
         for(let x=0; x<lvl[y].length; x++){
-
             if(lvl[y][x] === 3){
-
                 player.x = x * 40 + 5;
                 player.y = y * 40 - player.h;
-
                 player.vx = 0;
                 player.vy = 0;
-
                 player.onGround = false;
                 player.canWallJump = false;
                 player.wallOnLeft = false;
                 player.wallOnRight = false;
-
                 if(!timerRunning) startTimer();
-
-                return; // nagyon fontos
+                return;
             }
-
         }
     }
-
-    // fallback ha nincs spawn
+    // fallback
     player.x = 100;
     player.y = 100;
 }
@@ -276,13 +289,11 @@ function nextLevel(){
     currentLevel++;
     if(currentLevel >= levels.length){
         stopTimer();
-    
         alert(
             "Congratulations! You completed the game!\n\n" +
             "Crystals: " + crystalCount + "/10\n" +
             "Time: " + timerUI.textContent.replace("Time: ","")
         );
-    
         currentLevel = 0;
         crystalCount = 0;
         crystalUI.textContent = crystalCount;
@@ -302,7 +313,9 @@ function checkSecretUnlock(){
 // ---------------------------
 // GAME LOOP
 function gameLoop(){
-    update(); draw(); updateTimer();
+    update();
+    draw();
+    updateTimer();
     requestAnimationFrame(gameLoop);
 }
 

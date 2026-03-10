@@ -2,40 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<head>
-    <title>Crimson Crystal Escape</title>
-    
-    <link rel="icon" type="image/png" href="pixel_player.png">
-    
-    </head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crimson Crystal Escape</title>
+<link rel="icon" type="image/png" href="pixel_player.png">
+
 <style>
 body{
   margin:0;
   overflow:hidden;
   background:#111;
+  font-family:sans-serif;
+  text-align:center;
 }
+
 canvas{
   display:block;
   margin:auto;
   background:#222;
+  max-width:100%;
+  height:auto;
 }
+
 #ui{
   color:white;
-  font-family:sans-serif;
+  margin-top:10px;
+}
+
+#mobileControls{
   text-align:center;
   margin-top:10px;
 }
+
+button{
+  font-size:22px;
+  padding:15px 20px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:#444;
+  color:white;
+}
 </style>
 </head>
+
 <body>
-    <h1 style="color:white;text-align:center;font-family:monospace;">
-        💎 Crimson Crystal Escape
-        </h1>
+
+<h1 style="color:white;font-family:monospace;">
+💎 Crimson Crystal Escape
+</h1>
 
 <canvas id="game"></canvas>
+
 <div id="ui">
-  Crystals: <span id="crystals">0</span> / <span id="totalCrystals">10</span><br>
-  Level: <span id="level">1</span>
+Crystals: <span id="crystals">0</span> / <span id="totalCrystals">10</span><br>
+Level: <span id="level">1</span>
+</div>
+
+<!-- MOBIL VEZÉRLÉS -->
+<div id="mobileControls">
+<button id="left">⬅️</button>
+<button id="jump">⬆️</button>
+<button id="right">➡️</button>
 </div>
 
 <script src="game.js"></script>
