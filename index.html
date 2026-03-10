@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<head>
+    <title>Crimson Crystal Escape</title>
+    
+    <link rel="icon" type="image/png" href="pixel_player.png">
+    
+    </head>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:#111;
+}
+canvas{
+  display:block;
+  margin:auto;
+  background:#222;
+}
+#ui{
+  color:white;
+  font-family:sans-serif;
+  text-align:center;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+    <h1 style="color:white;text-align:center;font-family:monospace;">
+        💎 Crimson Crystal Escape
+        </h1>
+
+<canvas id="game"></canvas>
+<div id="ui">
+  Crystals: <span id="crystals">0</span> / <span id="totalCrystals">10</span><br>
+  Level: <span id="level">1</span>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
